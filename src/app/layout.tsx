@@ -85,8 +85,17 @@ const brolimo = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Olumorin Samuel",
-  description: "Olumorin Samuel - Engineer proficient in a wide spectrum of technologies spanning front-end, backend, and cloud-based systems",
+  title: "Olumorin Samuel | Full Stack Engineer — Portfolio",
+  description:
+    "Full Stack Engineer with 7+ years of experience. React, Next.js, Node.js, AWS specialist.",
+  keywords: [
+    "Full Stack Engineer",
+    "React",
+    "Next.js",
+    "Node.js",
+    "AWS",
+    "Portfolio",
+  ],
 };
 
 export default function RootLayout({
