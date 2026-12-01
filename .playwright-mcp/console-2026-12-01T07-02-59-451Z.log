@@ -1,0 +1,8 @@
+[    3642ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1f56dc._.js:13949
+[   75543ms] [WARNING] Element not found: #cs-readme @ http://localhost:3000/_next/static/chunks/node_modules_f4d8d6._.js:4627
+[   76347ms] [WARNING] Element not found: #cs-arch @ http://localhost:3000/_next/static/chunks/node_modules_f4d8d6._.js:4627
+[   76500ms] [WARNING] Element not found: #cs-failures @ http://localhost:3000/_next/static/chunks/node_modules_f4d8d6._.js:4627
+[   76558ms] [WARNING] Element not found: #cs-results @ http://localhost:3000/_next/static/chunks/node_modules_f4d8d6._.js:4627
+[   76559ms] [WARNING] Element not found: #cs-decisions @ http://localhost:3000/_next/static/chunks/node_modules_f4d8d6._.js:4627
+[   76559ms] [WARNING] Element not found: #cs-demo @ http://localhost:3000/_next/static/chunks/node_modules_f4d8d6._.js:4627
+[  103423ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_client_523921._.js:13662
