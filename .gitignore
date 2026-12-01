@@ -10,6 +10,9 @@
 !.yarn/releases
 !.yarn/versions
 
+node_modules.root-owned
+node_modules.root-owned/
+
 # testing
 /coverage
 
@@ -39,3 +42,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# playwright mcp artifacts
+.playwright-mcp/
+
+# root-owned leftovers (delete with sudo)
+node_modules.root-owned/
+.next.root-owned/

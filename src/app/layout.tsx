@@ -1,112 +1,72 @@
-import type { Metadata } from "next";
-import { Outfit } from "next/font/google";
-import localFont from "next/font/local";
+import type { Metadata, Viewport } from "next";
+import { Inter_Tight, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import "lenis/dist/lenis.css";
 import "./globals.css";
+import "./v3.css";
+import SmoothScroll from "./_components/SmoothScroll";
+import Cursor from "./_components/Cursor";
 
-const outfit = Outfit({
-  variable: "--font-outfit",
+const sans = Inter_Tight({
   subsets: ["latin"],
+  weight: ["300", "400", "500"],
+  variable: "--font-v3-sans",
+  display: "swap",
 });
 
-const brolimo = localFont({
-  src: [
-    {
-      path: "../../public/brolimo/brolimo-brolimo-black-800.ttf",
-      weight: "800",
-      style: "black",
-    },
-    {
-      path: "../../public/brolimo/brolimo-brolimo-bold-700.ttf",
-      weight: "700",
-      style: "bold",
-    },
-    {
-      path: "../../public/brolimo/brolimo-brolimo-demibold-600.ttf",
-      weight: "600",
-      style: "demibold",
-    },
-    {
-      path: "../../public/brolimo/brolimo-brolimo-extrabold-800.ttf",
-      weight: "800",
-      style: "extrabold",
-    },
-    {
-      path: "../../public/brolimo/brolimo-brolimo-extralight-100.ttf",
-      weight: "100",
-      style: "extralight",
-    },
-    {
-      path: "../../public/brolimo/brolimo-brolimo-heavy-800.ttf",
-      weight: "800",
-      style: "heavy",
-    },
-    {
-      path: "../../public/brolimo/brolimo-brolimo-light-200.ttf",
-      weight: "200",
-      style: "light",
-    },
-    {
-      path: "../../public/brolimo/brolimo-brolimo-medium-500.ttf",
-      weight: "500",
-      style: "medium",
-    },
-    {
-      path: "../../public/brolimo/brolimo-brolimo-normal-400.ttf",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../../public/brolimo/brolimo-brolimo-regular-400.ttf",
-      weight: "400",
-      style: "regular",
-    },
-    {
-      path: "../../public/brolimo/brolimo-brolimo-semibold-600.ttf",
-      weight: "600",
-      style: "semibold",
-    },
-    {
-      path: "../../public/brolimo/brolimo-brolimo-thin-200.ttf",
-      weight: "200",
-      style: "thin",
-    },
-    {
-      path: "../../public/brolimo/brolimo-brolimo-ultrabold-800.ttf",
-      weight: "800",
-      style: "ultrabold",
-    },
-    {
-      path: "../../public/brolimo/brolimo-brolimo-ultralight-100.ttf",
-      weight: "100",
-      style: "ultralight",
-    },
-  ],
-  variable: "--font-brolimo",
+const serif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+  variable: "--font-v3-serif",
+  display: "swap",
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-v3-mono",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Olumorin Samuel | Full Stack Engineer — Portfolio",
+  title: "Samuel Olumorin, Full Stack Engineer",
   description:
-    "Full Stack Engineer with 7+ years of experience. React, Next.js, Node.js, AWS specialist.",
-  keywords: [
-    "Full Stack Engineer",
-    "React",
-    "Next.js",
-    "Node.js",
-    "AWS",
-    "Portfolio",
-  ],
+    "Full stack engineer in Lagos with 7+ years of experience. I build interfaces, APIs and distributed systems that keep working when things fail.",
+  keywords: ["Full Stack Engineer", "React", "Next.js", "Node.js", "AWS", "Cloudflare Workers", "Portfolio"],
+  openGraph: {
+    title: "Samuel Olumorin, Full Stack Engineer",
+    description:
+      "Interfaces, APIs and distributed systems that keep working when things fail. Featured: a distributed webhook delivery system on Cloudflare and Postgres.",
+    type: "website",
+  },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#0D0D0C",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${outfit.variable} ${brolimo.variable} antialiased`}>
-        {children}
+      <body className="antialiased">
+        <div className={`v3 ${sans.variable} ${serif.variable} ${mono.variable} font-v3sans`}>
+          {/* Runs before first paint: if the preloader already played in this tab (or motion is reduced),
+              hide its server-rendered markup so it doesn't flash while the JS loads. */}
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `try{if(sessionStorage.getItem("v3-preloaded")==="1"||matchMedia("(prefers-reduced-motion: reduce)").matches){var s=document.createElement("style");s.textContent="[data-preloader]{display:none!important}";document.head.appendChild(s)}}catch(e){}`,
+            }}
+          />
+          <SmoothScroll />
+          <Cursor />
+          <div className="v3-grain" aria-hidden />
+          <div className="v3-gridlines" aria-hidden>
+            {Array.from({ length: 6 }).map((_, i) => (
+              <span key={i} />
+            ))}
+          </div>
+          {children}
+        </div>
       </body>
     </html>
   );
