@@ -1,17 +1,27 @@
-import Hero from "@/components/Hero/Hero";
-import Projects from "@/components/Sections/Projects/Projects";
-import About from "@/components/Sections/About";
-import Footer from "@/components/Sections/Footer";
+import Preloader from "./_components/Preloader";
+import Header from "./_components/Header";
+import Hero from "./_components/Hero";
+import Marquee from "./_components/Marquee";
+import About from "./_components/About";
+import CaseStudy from "./_components/case/CaseStudy";
+import Experience from "./_components/Experience";
+import Capabilities from "./_components/Capabilities";
+import Contact from "./_components/Contact";
 
-
-
-export default function Home() {
+export default function V3Page() {
   return (
-    <div className="">
-      <Hero />
-      <About />
-      <Projects />
-      <Footer />
-    </div>
+    <>
+      <Preloader />
+      <Header />
+      <main>
+        <Hero />
+        <Marquee />
+        <About />
+        <CaseStudy />
+        <Experience />
+        <Capabilities />
+        <Contact />
+      </main>
+    </>
   );
 }

@@ -1,0 +1,212 @@
+/* ───────────────── portfolio styles (scoped under .v3) ───────────────── */
+
+html:has(.v3),
+html:has(.v3) body {
+  background: #0d0d0c;
+  color: #ece8e1;
+}
+
+.v3 {
+  --bg: #0d0d0c;
+  --bg-2: #151514;
+  --fg: #ece8e1;
+  --muted: #8a867f;
+  --dim: #55524d;
+  --line: rgba(236, 232, 225, 0.09);
+  --line-strong: rgba(236, 232, 225, 0.16);
+  --v3-accent: 245 184 61; /* amber #F5B83D */
+  --accent: rgb(var(--v3-accent));
+  --danger: #ff5470;
+  --gutter: clamp(16px, 4vw, 64px);
+  --header-h: 72px;
+
+  position: relative;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+.v3 ::selection {
+  background: var(--accent);
+  color: #0d0d0c;
+}
+
+.v3 :focus-visible {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.v3-wrap {
+  padding-inline: var(--gutter);
+}
+
+/* Film grain */
+.v3-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.045;
+  /* own compositor layer: rasterised once, not repainted on every scroll frame */
+  will-change: transform;
+  transform: translateZ(0);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* Faint column grid (desktop) */
+.v3-gridlines {
+  position: fixed;
+  inset: 0 var(--gutter);
+  z-index: 0;
+  pointer-events: none;
+  display: none;
+  grid-template-columns: repeat(6, 1fr);
+  will-change: transform;
+  transform: translateZ(0);
+}
+.v3-gridlines span {
+  border-left: 1px solid rgba(236, 232, 225, 0.035);
+}
+.v3-gridlines span:last-child {
+  border-right: 1px solid rgba(236, 232, 225, 0.035);
+}
+@media (min-width: 1024px) {
+  .v3-gridlines {
+    display: grid;
+  }
+}
+
+/* Display type helpers */
+.v3-display {
+  font-weight: 300;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+}
+.v3-serif-em {
+  font-family: var(--font-v3-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  padding-right: 0.04em;
+}
+
+/* Line mask used by reveal animations */
+.v3-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+/* SplitText line masks: leave room for descenders (g, y, p) */
+.v3-split-mask {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.v3-line > span {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Marquees */
+@keyframes v3-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.v3-marquee {
+  display: flex;
+  width: max-content;
+  animation: v3-marquee var(--marquee-duration, 40s) linear infinite;
+}
+.v3-marquee[data-reverse="true"] {
+  animation-direction: reverse;
+}
+.v3-marquee-host:hover .v3-marquee {
+  animation-play-state: paused;
+}
+
+/* Pulsing status dot */
+@keyframes v3-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(var(--v3-accent) / 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgb(var(--v3-accent) / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(var(--v3-accent) / 0);
+  }
+}
+.v3-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  animation: v3-pulse 2s infinite;
+}
+
+/* Animated dashed edges in the architecture diagram */
+@keyframes v3-dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+.v3-edge-active {
+  stroke-dasharray: 6 6;
+  animation: v3-dash 0.8s linear infinite;
+}
+
+/* Underline sweep for links */
+.v3-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.v3-link:hover {
+  background-size: 100% 1px;
+}
+
+/* Custom cursor */
+.v3-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 80;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 999px;
+  background: var(--accent);
+  pointer-events: none;
+  mix-blend-mode: difference;
+  transition: width 0.3s, height 0.3s, margin 0.3s, opacity 0.3s;
+  opacity: 0;
+}
+.v3-cursor[data-hover="true"] {
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v3-marquee,
+  .v3-dot,
+  .v3-edge-active {
+    animation: none !important;
+  }
+  .v3-cursor {
+    display: none;
+  }
+}

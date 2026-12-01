@@ -1,48 +1,28 @@
 import type { Config } from "tailwindcss";
 
 export default {
-  content: [
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./src/app/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
-        primary: {
-          100: "#05051CD6",
-          150: "#05051F"
+        // Portfolio design tokens
+        v3: {
+          bg: "#0D0D0C",
+          bg2: "#151514",
+          bg3: "#1C1C1A",
+          fg: "#ECE8E1",
+          muted: "#8A867F",
+          dim: "#55524D",
+          // driven by --v3-accent ("R G B") in src/app/v3.css so it can be themed
+          accent: "rgb(var(--v3-accent) / <alpha-value>)",
+          danger: "#FF5470",
         },
-        green: {
-          100: "#05FF69",
-          50: "#A3FFC8",
-          15: "#263942"
-        },
-        gray: {
-          50: "#97A0B9",
-          75: "#3D3D3D",
-          150: "#F2F2F280",
-          250: "#A7A7A7",
-          350: "#A9A9A9",
-          450: "#B1AFAF",
-          550: "#A8B2D1",
-          650: "#BEB8B8"
-        },
-        blue: {
-          50: "#16D7FF",
-          55: "#0E0E1E"
-        }
       },
       fontFamily: {
-        brolimo: ["var(--font-brolimo)"],
-        outfit: ["var(--font-outfit)"],
+        v3sans: ["var(--font-v3-sans)", "system-ui", "sans-serif"],
+        v3serif: ["var(--font-v3-serif)", "Georgia", "serif"],
+        v3mono: ["var(--font-v3-mono)", "ui-monospace", "monospace"],
       },
-      backgroundImage: {
-        "project-bg": "background: radial-gradient(circle, rgba(37,37,37,1) 7%, rgba(16,16,16,1) 85%)",
-        "waz-bg": "background-image: linear-gradient(to right top, #c45bf9, #a539a4, #75245f, #3f172b, #000000)"
-      }
     },
   },
   plugins: [],
