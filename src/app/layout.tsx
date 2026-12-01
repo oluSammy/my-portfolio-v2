@@ -31,7 +31,7 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Samuel Olumorin, Full Stack Engineer",
   description:
-    "Full stack engineer in Lagos with 7+ years of experience. I build interfaces, APIs and distributed systems that keep working when things fail.",
+    "Full stack engineer in Lagos with 7+ years of experience. I build interfaces, APIs and distributed systems that keep working when things fail",
   keywords: ["Full Stack Engineer", "React", "Next.js", "Node.js", "AWS", "Cloudflare Workers", "Portfolio"],
   openGraph: {
     title: "Samuel Olumorin, Full Stack Engineer",
